@@ -1,31 +1,1467 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HooBank</title>
+    <meta name="description" content="HooBank offers innovative payment solutions with 100% security, rewards program, and easy billing management. Join 3800+ active users and $230M+ transactions worldwide.">
+    <meta name="keywords" content="digital banking, payment solutions, fintech, secure payments, rewards, billing management, credit cards">
 
-    <script>
-        // Redirect to one page by default
-        window.onload = function() {
-            window.location.href = "./pages/HooBankLandingPage.html";
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HooBank - Next Generation Payment Solutions">
+    <meta property="og:description" content="Revolutionary payment solutions with advanced security, rewards, and seamless billing management for modern businesses.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-    </script>
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #00040f;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Layout components */
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Header */
+        .header {
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            background-color: #5ce1e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-inner {
+            width: 10px;
+            height: 10px;
+            background-color: #ffffff;
+            border-radius: 5px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 27px;
+        }
+
+        .logo-hoo {
+            color: #ffffff;
+        }
+
+        .logo-bank {
+            color: #5ce1e6;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 56px;
+        }
+
+        .nav-item {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+            color: #ffffffb2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #ffffff;
+        }
+
+        .hamburger {
+            display: block;
+            background: none;
+            color: #ffffff;
+            font-size: 24px;
+            padding: 8px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 60px 0;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .discount-banner {
+            background: linear-gradient(135deg, #272727 0%, #100f1c 100%);
+            border-radius: 10px;
+            padding: 4px 54px 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .discount-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #5ce1e6;
+            border-radius: 50%;
+        }
+
+        .discount-text {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 27px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-title-gradient {
+            background: linear-gradient(183deg, #def9fa 0%, #7de7eb 50%, #33bbcf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 30px;
+            color: #ffffffb2;
+            margin-bottom: 30px;
+        }
+
+        .get-started-btn {
+            background: linear-gradient(180deg, #def9fa 0%, #7de7eb 50%, #33bbcf 100%);
+            color: #00040e;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 27px;
+            text-transform: capitalize;
+            border-radius: 10px;
+            padding: 18px 32px;
+            width: fit-content;
+            transition: transform 0.3s ease;
+        }
+
+        .get-started-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-images {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .hero-main-image {
+            width: 100%;
+            max-width: 578px;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 60px 0;
+            border-top: 1px solid #ffffff1a;
+            border-bottom: 1px solid #ffffff1a;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 53px;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26px;
+            text-transform: uppercase;
+            background: linear-gradient(183deg, #def9fa 0%, #7de7eb 50%, #33bbcf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 12px;
+            background-color: #ffffff99;
+            display: none;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .features-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .features-text {
+            flex: 1;
+        }
+
+        .features-title {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 76px;
+            margin-bottom: 24px;
+        }
+
+        .features-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 30px;
+            color: #ffffffb2;
+            margin-bottom: 48px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(153deg, #ffffff00 0%, #140f1c 100%);
+            box-shadow: 0px 20px 100px #41475b19;
+        }
+
+        .feature-item.active {
+            background: linear-gradient(153deg, #ffffff00 0%, #140f1c 100%);
+            box-shadow: 0px 20px 100px #41475b19;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #08977b19;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 27px;
+            text-transform: capitalize;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+            color: #ffffffb2;
+        }
+
+        /* Billing Section */
+        .billing-section {
+            padding: 80px 0;
+        }
+
+        .billing-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .billing-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+        }
+
+        .transaction-card {
+            background: linear-gradient(121deg, #ffffff 0%, #140f1c 100%);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0px 0px 1px #0000005b;
+        }
+
+        .transaction-header {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 33px;
+            color: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #fdfdfe;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-name {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .transaction-date {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 18px;
+            color: #ffffffb2;
+        }
+
+        .transaction-amount {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 21px;
+            color: #ffffff;
+        }
+
+        .payment-card {
+            background: linear-gradient(119deg, #ffffff 0%, #140f1c 100%);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 4px 6px 30px #13242d3f;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .payment-icon {
+            width: 56px;
+            height: 56px;
+            background-color: #ffffff;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-info h3 {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 37px;
+            color: #ffffff;
+        }
+
+        .payment-info p {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 19px;
+            color: #ffffffb2;
+        }
+
+        .billing-text {
+            flex: 1;
+        }
+
+        .billing-title {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 76px;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .billing-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 28px;
+            color: #ffffffb2;
+            margin-bottom: 48px;
+        }
+
+        .partner-logos {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .partner-logo {
+            height: 42px;
+            width: auto;
+        }
+
+        /* Card Deal Section */
+        .card-deal-section {
+            padding: 80px 0;
+        }
+
+        .card-deal-content {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .card-deal-text {
+            flex: 1;
+        }
+
+        .card-deal-title {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 76px;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .card-deal-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 30px;
+            color: #ffffffb2;
+            margin-bottom: 48px;
+        }
+
+        .card-deal-visual {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .scan-card {
+            background: linear-gradient(131deg, #ffffff 0%, #6d6d6d 50%, #100f1c 100%);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0px 4px 10px #888888ff;
+        }
+
+        .scan-icon {
+            width: 34px;
+            height: 34px;
+            background-color: #00030c;
+            border-radius: 10px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-title {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .scan-description {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 19px;
+            color: #ffffffb2;
+        }
+
+        .payment-methods-card {
+            background: linear-gradient(149deg, #ffffff 0%, #140f1c 100%);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0px 4px 10px #888888ff;
+        }
+
+        .payment-methods-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .payment-methods-title {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            color: #ffffff;
+        }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .payment-method-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+        }
+
+        .testimonials-header {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .testimonials-title {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 81px;
+            color: #ffffff;
+        }
+
+        .testimonials-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 32px;
+            color: #ffffffb2;
+        }
+
+        .testimonials-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(154deg, #ffffff 0%, #6d6d6d 50%, #100f1c 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0px 4px 10px #888888ff;
+        }
+
+        .testimonial-quote {
+            width: 42px;
+            height: 26px;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 32px;
+            color: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 24px;
+        }
+
+        .author-name {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 30px;
+            color: #ffffff;
+        }
+
+        .author-title {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+            color: #ffffff7f;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            padding: 40px 0;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .partner-logo-large {
+            height: 60px;
+            width: auto;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .partner-logo-large:hover {
+            opacity: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(154deg, #ffffff 0%, #6d6d6d 50%, #100f1c 100%);
+            border-radius: 20px;
+            padding: 68px 56px;
+            box-shadow: 0px 4px 10px #888888ff;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 72px;
+            color: #ffffff;
+        }
+
+        .cta-description {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 28px;
+            color: #ffffffb2;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0a090b99;
+            padding: 68px 28px 28px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 34px;
+        }
+
+        .footer-main {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            width: 266px;
+            height: 72px;
+        }
+
+        .footer-tagline {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 32px;
+            color: #ffffffb2;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-column-title {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 27px;
+            color: #ffffff;
+        }
+
+        .footer-link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .footer-link {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 24px;
+            color: #ffffffb2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background-color: #3f3e45;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .copyright {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 16px;
+            color: #ffffff99;
+        }
+
+        .social-links {
+            width: 176px;
+            height: 20px;
+        }
+
+        /* Interactive states */
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive media queries */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .flex-row {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hero-title {
+                font-size: 56px;
+            }
+
+            .stats-container {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .stat-divider {
+                display: block;
+            }
+
+            .features-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .billing-content {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .billing-cards {
+                flex: 1;
+            }
+
+            .testimonials-grid {
+                flex-direction: row;
+                gap: 70px;
+            }
+
+            .testimonial-card {
+                flex: 1;
+            }
+
+            .partners-grid {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .cta-card {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+            }
+
+            .footer-main {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .footer-links {
+                flex-direction: row;
+                gap: 60px;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 32px;
+            }
+
+            .hero-title {
+                font-size: 64px;
+            }
+
+            .stat-number {
+                font-size: 40px;
+            }
+
+            .features-title,
+            .billing-title,
+            .card-deal-title,
+            .testimonials-title {
+                font-size: 48px;
+            }
+
+            .hero-description,
+            .features-description,
+            .billing-description,
+            .card-deal-description,
+            .testimonials-description {
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hamburger {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 72px;
+            }
+
+            .hero-content {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hero-text {
+                flex: 1;
+            }
+
+            .hero-images {
+                flex: 1;
+                margin-top: 0;
+            }
+
+            .card-deal-content {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .card-deal-visual {
+                flex: 1;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1172px;
+            }
+        }
+    </style>
 
     <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fhoobankdi5672back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.14"></script>
     <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
 </head>
-<body class="bg-background">
-<div class="min-h-screen flex items-center justify-center">
-    <div class="text-center">
-        <h1 class="text-2xl font-semibold text-text-primary">Redirecting...</h1>
-        <p class="mt-2 text-text-secondary">Please wait while we redirect you to a page.</p>
-        <div class="mt-4">
-            <p class="text-text-secondary">If you are not redirected automatically, please choose a page:</p>
-            <div class="mt-2 space-y-2">
-                <a href="./pages/HooBankLandingPage.html" class="block px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-hover transition-colors">HooBankLandingPage</a>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <div class="logo-inner"></div>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-hoo">Hoo</span><span class="logo-bank">Bank</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">Home</a>
+                <a href="#" class="nav-item">About Us</a>
+                <a href="#" class="nav-item">Features</a>
+                <a href="#" class="nav-item">Solution</a>
+            </nav>
+
+            <button class="hamburger">☰</button>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="discount-banner">
+                        <div class="discount-icon"></div>
+                        <span class="discount-text">
+                <span style="color: #ffffff;">20% </span>
+                <span style="color: #ffffff99;">DISCOUNT</span>
+                <span style="color: #ffffff;"> </span>
+                <span style="color: #ffffff99;">FOR</span>
+                <span style="color: #ffffff;"> 1 MONTH </span>
+                <span style="color: #ffffff99;">ACCOUNT</span>
+              </span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        The Next<br>
+                        <span class="hero-title-gradient">Generation</span><br>
+                        Payment Method.
+                    </h1>
+
+                    <p class="hero-description">
+                        Our team of experts uses a methodology to identify the credit cards most likely to fit your needs.
+                        We examine annual percentage rates, annual fees.
+                    </p>
+
+                    <button class="get-started-btn btn">Get Started</button>
+                </div>
+
+                <div class="hero-images">
+                    <img src="./images/vector.png" alt="HooBank payment interface showing modern digital banking solutions" class="hero-main-image">
+                </div>
+            </div>
+        </section>
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">3800+</div>
+                    <div class="stat-label">User Active</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">230+</div>
+                    <div class="stat-label">Trusted by Company</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">$230M+</div>
+                    <div class="stat-label">Transaction</div>
+                </div>
+            </div>
+        </section>
+        <section class="features-section">
+            <div class="features-content">
+                <div class="features-text">
+                    <h2 class="features-title">You do the business, we'll handle the money.</h2>
+                    <p class="features-description">
+                        With the right credit card, you can improve your financial life by building credit, earning rewards and saving money. But with hundreds of credit cards on the market.
+                    </p>
+                    <button class="get-started-btn btn">Get Started</button>
+                </div>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <img src="./images/star.png" alt="Rewards icon" width="40" height="40">
+                        </div>
+                        <div class="feature-content">
+                            <h3>Rewards</h3>
+                            <p>The best credit cards offer some tantalizing combinations of promotions and prizes</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item active">
+                        <div class="feature-icon">
+                            <img src="./images/shield-done.png" alt="Security icon" width="40" height="40">
+                        </div>
+                        <div class="feature-content">
+                            <h3>100% Secured</h3>
+                            <p>We take proactive steps make sure your information and transactions are secure.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <img src="./images/send.png" alt="Balance Transfer icon" width="40" height="40">
+                        </div>
+                        <div class="feature-content">
+                            <h3>Balance Transfer</h3>
+                            <p>A balance transfer credit card can save you a lot of money in interest charges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="billing-section">
+            <div class="billing-content">
+                <div class="billing-cards">
+                    <div class="transaction-card card">
+                        <h3 class="transaction-header">Last Transaction</h3>
+                        <div class="transaction-list">
+                            <div class="transaction-item">
+                                <div class="transaction-icon">
+                                    <img src="./images/dribble.png" alt="Dribbble logo" width="24" height="24">
+                                </div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Dribbble Pro</div>
+                                    <div class="transaction-date">15 Days ago</div>
+                                </div>
+                                <div class="transaction-amount">-$250,93</div>
+                            </div>
+
+                            <div class="transaction-item">
+                                <div class="transaction-icon">
+                                    <img src="./images/netflix-logo.png" alt="Netflix logo" width="24" height="16">
+                                </div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Netflix</div>
+                                    <div class="transaction-date">4 Days ago</div>
+                                </div>
+                                <div class="transaction-amount">-$250,93</div>
+                            </div>
+
+                            <div class="transaction-item">
+                                <div class="transaction-icon">
+                                    <img src="./images/manulife.png" alt="Manulife logo" width="24" height="24">
+                                </div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Manulife Cash</div>
+                                    <div class="transaction-date">4 Days ago</div>
+                                </div>
+                                <div class="transaction-amount">-$250,93</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-card card">
+                        <div class="payment-header">
+                            <div class="payment-icon">
+                                <img src="./images/paypal.png" alt="PayPal logo" width="32" height="32">
+                            </div>
+                            <div class="payment-info">
+                                <h3>Paypal</h3>
+                                <p>Checkout</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                            <div style="color: #ffffffb2; font-size: 12px; line-height: 15px;">
+                                Total<br>
+                                <span style="color: #ffffff; font-size: 18px; font-weight: 500; line-height: 23px;">$210</span>
+                            </div>
+                            <button style="background: url('../assets/images/img_rectangle_14353_stroke.png'); border: none; padding: 6px; border-radius: 4px;">
+                                <span style="background: linear-gradient(180deg, #def9fa 0%, #7de7eb 50%, #33bbcf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 12px; line-height: 19px;">Change</span>
+                            </button>
+                        </div>
+
+                        <button class="get-started-btn btn" style="width: 100%; margin-top: 12px;">Make Payment</button>
+                    </div>
+                </div>
+
+                <div class="billing-text">
+                    <h2 class="billing-title">Easily control your billing & invoicing.</h2>
+                    <p class="billing-description">
+                        Elit enim sed massa etiam. Mauris eu adipiscing ultrices ametodio aenean neque. Fusce ipsum orci rhoncus aliporttitor integer platea placerat.
+                    </p>
+                    <div class="partner-logos">
+                        <img src="./images/apple.png" alt="Apple Pay logo" class="partner-logo">
+                        <img src="./images/google.png" alt="Google Pay logo" class="partner-logo">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-deal-section">
+            <div class="card-deal-content">
+                <div class="card-deal-text">
+                    <h2 class="card-deal-title">Find a better card deal in few easy steps.</h2>
+                    <p class="card-deal-description">
+                        Arcu tortor, purus in mattis at sed integer faucibus. Aliquet quis aliquet eget mauris tortor.ç Aliquet ultrices ac, ametau.
+                    </p>
+                    <button class="get-started-btn btn">Get Started</button>
+                </div>
+
+                <div class="card-deal-visual">
+                    <div class="scan-card card">
+                        <div class="scan-icon">
+                            <img src="./images/scan.png" alt="Scan icon" width="24" height="24">
+                        </div>
+                        <h3 class="scan-title">Scan Credit Cards</h3>
+                        <p class="scan-description">Scan your credit card in 4 minutes.</p>
+                    </div>
+
+                    <div class="payment-methods-card card">
+                        <div class="payment-methods-header">
+                            <h3 class="payment-methods-title">Pay Method</h3>
+                            <img src="./images/arrow_drop_down.png" alt="Dropdown arrow" width="24" height="24">
+                        </div>
+                        <div class="payment-methods-grid">
+                            <div class="payment-method-icon">
+                                <img src="./images/paypal.png" alt="PayPal" width="32" height="32">
+                            </div>
+                            <div class="payment-method-icon">
+                                <img src="./images/apple-pay.png" alt="Apple Pay" width="24" height="24">
+                            </div>
+                            <div class="payment-method-icon">
+                                <img src="./images/visa.png" alt="Visa" width="32" height="32">
+                            </div>
+                            <div class="payment-method-icon">
+                                <img src="./images/shopify-logo.png" alt="Shopify" width="32" height="21">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="testimonials-header">
+                <h2 class="testimonials-title">What people are saying about us</h2>
+                <p class="testimonials-description">
+                    Everything you need to accept card payments and grow your business anywhere on the planet.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card card">
+                    <img src="./images/qoute.png" alt="Quote mark" class="testimonial-quote">
+                    <p class="testimonial-text">
+                        Money is only a tool. It will take you wherever you wish, but it will not replace you as the driver.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="./images/herman.png" alt="Herman Jensen profile" class="author-avatar">
+                        <div>
+                            <div class="author-name">Herman Jensen</div>
+                            <div class="author-title">Founder & Leader</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card card">
+                    <img src="./images/qoute2.png" alt="Quote mark" class="testimonial-quote">
+                    <p class="testimonial-text">
+                        Money makes your life easier. If you're lucky to have it, you're lucky.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="./images/steve.png" alt="Steve Mark profile" class="author-avatar">
+                        <div>
+                            <div class="author-name">Steve Mark</div>
+                            <div class="author-title">Founder & Leader</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card card">
+                    <img src="./images/qoute2.png" alt="Quote mark" class="testimonial-quote">
+                    <p class="testimonial-text">
+                        It is usually people in the money business, finance, and international trade that are really rich.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="./images/kenn.png" alt="Kenn Gallagher profile" class="author-avatar">
+                        <div>
+                            <div class="author-name">Kenn Gallagher</div>
+                            <div class="author-title">Founder & Leader</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners-section">
+            <div class="partners-grid">
+                <img src="./images/airbnb.png" alt="Airbnb partner logo" class="partner-logo-large">
+                <img src="./images/binance.png" alt="Binance partner logo" class="partner-logo-large">
+                <img src="./images/coinbase.png" alt="Coinbase partner logo" class="partner-logo-large">
+                <img src="./images/dropbox.png" alt="Dropbox partner logo" class="partner-logo-large">
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-card card">
+                <div>
+                    <h2 class="cta-title">Let's try our service now!</h2>
+                    <p class="cta-description">
+                        Everything you need to accept card payments and grow your business anywhere on the planet.
+                    </p>
+                </div>
+                <button class="get-started-btn btn">Get Started</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="./images/hoo-bank.png" alt="HooBank footer logo" class="footer-logo">
+                    <p class="footer-tagline">
+                        A new way to make the payments easy, reliable and secure.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 class="footer-column-title">Useful Links</h3>
+                        <ul class="footer-link-list">
+                            <li><a href="#" class="footer-link">Content</a></li>
+                            <li><a href="#" class="footer-link">How it Works</a></li>
+                            <li><a href="#" class="footer-link">Create</a></li>
+                            <li><a href="#" class="footer-link">Explore</a></li>
+                            <li><a href="#" class="footer-link">Terms & Services</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h3 class="footer-column-title">Community</h3>
+                        <ul class="footer-link-list">
+                            <li><a href="#" class="footer-link">Help Center</a></li>
+                            <li><a href="#" class="footer-link">Partners</a></li>
+                            <li><a href="#" class="footer-link">Suggestions</a></li>
+                            <li><a href="#" class="footer-link">Blog</a></li>
+                            <li><a href="#" class="footer-link">Newsletters</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h3 class="footer-column-title">Partner</h3>
+                        <ul class="footer-link-list">
+                            <li><a href="#" class="footer-link">Our Partner</a></li>
+                            <li><a href="#" class="footer-link">Become a Partner</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <span>Copyright</span>
+                    <img src="./images/copyright.png" alt="Copyright symbol" width="16" height="16">
+                    <span>2021 HooBank. All Rights Reserved.</span>
+                </div>
+                <img src="./images/media.png" alt="Social media links" class="social-links">
             </div>
         </div>
-    </div>
+    </footer>
 </div>
+
+<script>
+    document.querySelector('.hamburger').addEventListener('click', function() {
+        const navMenu = document.querySelector('.nav-menu');
+        navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    document.querySelectorAll('.feature-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.feature-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+        });
+
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Card hover effects
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+
+    document.querySelectorAll('.card, .feature-item, .stat-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+</script>
 </body>
 </html>
